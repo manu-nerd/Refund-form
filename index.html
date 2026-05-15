@@ -22,9 +22,6 @@
       --accent: #1a1a1a;
       --accent-light: #f0f0ee;
       --error: #c0392b;
-      --success-bg: #f0faf4;
-      --success-border: #27ae60;
-      --success-text: #1a6b3c;
       --radius: 6px;
       --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
     }
@@ -115,8 +112,6 @@
       gap: 16px;
     }
 
-    .field-row.full { grid-template-columns: 1fr; }
-
     .field {
       display: flex;
       flex-direction: column;
@@ -132,17 +127,8 @@
       color: var(--text);
     }
 
-    label .req {
-      color: var(--error);
-      margin-left: 2px;
-    }
-
-    label .opt {
-      color: var(--text-muted);
-      font-weight: 400;
-      font-size: 12px;
-      margin-left: 4px;
-    }
+    label .req { color: var(--error); margin-left: 2px; }
+    label .opt { color: var(--text-muted); font-weight: 400; font-size: 12px; margin-left: 4px; }
 
     input, select, textarea {
       font-family: 'DM Sans', sans-serif;
@@ -160,47 +146,31 @@
       outline: none;
     }
 
-    input::placeholder, textarea::placeholder {
-      color: #bbb;
-      font-weight: 300;
-    }
+    input::placeholder, textarea::placeholder { color: #bbb; font-weight: 300; }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(26,26,26,0.06);
     }
 
-    input.error, select.error, textarea.error {
-      border-color: var(--error);
-    }
+    input.error, select.error { border-color: var(--error); }
 
-    .select-wrapper {
-      position: relative;
-    }
-
-    .select-wrapper select {
-      cursor: pointer;
-      padding-right: 36px;
-    }
-
+    .select-wrapper { position: relative; }
+    .select-wrapper select { cursor: pointer; padding-right: 36px; }
     .select-wrapper::after {
       content: '';
       position: absolute;
       right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      width: 0;
-      height: 0;
+      width: 0; height: 0;
       border-left: 4px solid transparent;
       border-right: 4px solid transparent;
       border-top: 5px solid var(--text-muted);
       pointer-events: none;
     }
 
-    .radio-group {
-      display: flex;
-      gap: 12px;
-    }
+    .radio-group { display: flex; gap: 12px; }
 
     .radio-option {
       flex: 1;
@@ -221,22 +191,17 @@
     }
 
     .radio-option input[type="radio"] {
-      width: 16px;
-      height: 16px;
+      width: 16px; height: 16px;
       accent-color: var(--accent);
       flex-shrink: 0;
-      padding: 0;
-      border: none;
-      box-shadow: none;
+      padding: 0; border: none; box-shadow: none;
     }
 
-    .radio-option span {
-      font-size: 14px;
-      font-weight: 500;
-    }
+    .radio-option span { font-size: 14px; font-weight: 500; }
 
+    /* ✅ Card fields always visible */
     .card-fields {
-      display: none;
+      display: block;
       margin-top: 16px;
       padding: 20px;
       background: var(--accent-light);
@@ -244,16 +209,9 @@
       border-radius: var(--radius);
     }
 
-    .card-fields.visible { display: block; }
+    .card-fields .section-label { margin-bottom: 16px; font-size: 10px; }
 
-    .card-fields .section-label {
-      margin-bottom: 16px;
-      font-size: 10px;
-    }
-
-    .file-upload-wrapper {
-      position: relative;
-    }
+    .file-upload-wrapper { position: relative; }
 
     .file-upload-area {
       border: 2px dashed var(--border);
@@ -262,6 +220,7 @@
       text-align: center;
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
+      position: relative;
     }
 
     .file-upload-area:hover, .file-upload-area.dragover {
@@ -274,37 +233,15 @@
       inset: 0;
       opacity: 0;
       cursor: pointer;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: none;
-      box-shadow: none;
+      width: 100%; height: 100%;
+      padding: 0; border: none; box-shadow: none;
     }
 
-    .upload-icon {
-      width: 36px;
-      height: 36px;
-      margin: 0 auto 10px;
-      opacity: 0.4;
-    }
+    .upload-icon { width: 36px; height: 36px; margin: 0 auto 10px; opacity: 0.4; }
 
-    .file-upload-area p {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .file-upload-area p strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .file-upload-area small {
-      font-size: 11px;
-      color: #aaa;
-      display: block;
-      margin-top: 4px;
-    }
+    .file-upload-area p { font-size: 13px; color: var(--text-muted); }
+    .file-upload-area p strong { color: var(--text); font-weight: 500; }
+    .file-upload-area small { font-size: 11px; color: #aaa; display: block; margin-top: 4px; }
 
     .file-name {
       margin-top: 8px;
@@ -322,12 +259,6 @@
       border-radius: 100px;
       color: var(--text);
       font-weight: 500;
-    }
-
-    .field-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: -10px;
     }
 
     .submit-section {
@@ -352,7 +283,6 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      letter-spacing: 0.01em;
     }
 
     .submit-btn:hover { opacity: 0.88; }
@@ -360,8 +290,7 @@
     .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     .spinner {
-      width: 16px;
-      height: 16px;
+      width: 16px; height: 16px;
       border: 2px solid rgba(255,255,255,0.3);
       border-top-color: white;
       border-radius: 50%;
@@ -371,14 +300,8 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .error-msg {
-      font-size: 12px;
-      color: var(--error);
-      margin-top: 4px;
-      display: none;
-    }
+    .error-msg { font-size: 12px; color: var(--error); margin-top: 4px; display: none; }
 
-    /* Success Screen */
     .success-screen {
       display: none;
       max-width: 640px;
@@ -395,8 +318,7 @@
     .form-card.hidden { display: none; }
 
     .success-icon {
-      width: 64px;
-      height: 64px;
+      width: 64px; height: 64px;
       background: #e8f5ee;
       border-radius: 50%;
       display: flex;
@@ -416,17 +338,11 @@
       letter-spacing: -0.02em;
     }
 
-    .success-screen p {
-      font-size: 15px;
-      color: var(--text-muted);
-      font-weight: 300;
-      line-height: 1.6;
-    }
+    .success-screen p { font-size: 15px; color: var(--text-muted); font-weight: 300; line-height: 1.6; }
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 24px; right: 24px;
       padding: 12px 20px;
       background: var(--error);
       color: white;
@@ -458,72 +374,65 @@
     <p>Complete the form below and our team will review your case promptly.</p>
   </div>
 
-  <!-- Main Form -->
   <div class="form-card" id="formCard">
     <form id="refundForm" novalidate>
 
-      <!-- Section 1: Personal Information -->
       <div class="form-section">
         <div class="section-label">Personal Information</div>
 
         <div class="field">
           <label for="fullname">Full Name <span class="req">*</span></label>
-          <input type="text" id="fullname" name="fullname" placeholder="e.g. Jane Wanjiku" />
+          <input type="text" id="fullname" placeholder="e.g. Jane Wanjiku" />
           <span class="error-msg" id="err-fullname">Please enter your full name.</span>
         </div>
 
         <div class="field-row">
           <div class="field">
             <label for="phone">Phone Number <span class="req">*</span></label>
-            <input type="tel" id="phone" name="phone" placeholder="+254 700 000 000" />
+            <input type="tel" id="phone" placeholder="+254 700 000 000" />
             <span class="error-msg" id="err-phone">Please enter a valid phone number.</span>
           </div>
           <div class="field">
             <label for="email">Email Address <span class="req">*</span></label>
-            <input type="email" id="email" name="email" placeholder="jane@example.com" />
-            <span class="error-msg" id="err-email">Please enter a valid email address.</span>
+            <input type="email" id="email" placeholder="jane@example.com" />
+            <span class="error-msg" id="err-email">Please enter a valid email.</span>
           </div>
         </div>
 
         <div class="field">
           <label for="address">Address <span class="req">*</span></label>
-          <input type="text" id="address" name="address" placeholder="Street, City, Country" />
-          <label for="city">City <span class="req">*</span></label>
-          <input type="text" id="city" name="city" placeholder="City" />
-          <label for="postalCode">Postal Code <span class="req">*</span></label>
-          <input type="text" id="postalCode" name="postalCode" placeholder="Postal Code" />
+          <input type="text" id="address" placeholder="Street, City, Country" />
           <span class="error-msg" id="err-address">Please enter your address.</span>
         </div>
       </div>
 
-      <!-- Section 2: Claim Details -->
       <div class="form-section">
         <div class="section-label">Claim Details</div>
 
         <div class="field-row">
           <div class="field">
             <label for="date">Date of Incident <span class="req">*</span></label>
-            <input type="date" id="date" name="date" />
+            <input type="date" id="date" />
             <span class="error-msg" id="err-date">Please select a date.</span>
           </div>
           <div class="field">
             <label for="caseNumber">Case / Ticket Number <span class="req">*</span></label>
-            <input type="text" id="caseNumber" name="caseNumber" placeholder="e.g. TKT-00123" />
-            <span class="error-msg" id="err-caseNumber">Please enter your case or ticket number.</span>
+            <input type="text" id="caseNumber" placeholder="e.g. TKT-00123" />
+            <span class="error-msg" id="err-caseNumber">Please enter your case number.</span>
           </div>
         </div>
 
         <div class="field">
           <label for="issueType">Type of Issue <span class="req">*</span></label>
           <div class="select-wrapper">
-            <select id="issueType" name="issueType">
+            <select id="issueType">
               <option value="" disabled selected>— Select issue type —</option>
-              <option value="Refund Request">Refund Request</option>
-              <option value="Cancellation">Cancellation</option>
-              <option value="Change Dates">Change Dates</option>
-              <option value="Damaged Goods">Damaged Goods</option>
-              <option value="Double Charged">Double Charged</option>
-              <option value="Other">Other: ________________________</option>
+              <option>Refund Request</option>
+              <option>Cancellation</option>
+              <option>Change Dates</option>
+              <option>Damaged Goods</option>
+              <option>Double Charged</option>
+              <option>Other</option>
             </select>
           </div>
           <span class="error-msg" id="err-issueType">Please select an issue type.</span>
@@ -531,12 +440,11 @@
 
         <div class="field">
           <label for="amount">Amount to be Refunded / Compensated <span class="req">*</span></label>
-          <input type="number" id="amount" name="amount" placeholder="0.00" min="0" step="0.01" />
-          <span class="error-msg" id="err-amount">Please enter the refund or compensation amount.</span>
+          <input type="number" id="amount" placeholder="0.00" min="0" step="0.01" />
+          <span class="error-msg" id="err-amount">Please enter the refund amount.</span>
         </div>
       </div>
 
-      <!-- Section 3: Refund Method -->
       <div class="form-section">
         <div class="section-label">Refund Method</div>
 
@@ -555,29 +463,26 @@
           <span class="error-msg" id="err-refundMethod">Please select a refund method.</span>
         </div>
 
-        <!-- Card Details (optional) -->
-        <div class="card-fields" id="cardFields">
+        <!-- Card Details — always visible -->
+        <div class="card-fields">
           <div class="section-label">Card Details <span class="opt" style="text-transform:none;letter-spacing:0;">(Optional)</span></div>
-          <div class="field-row">
-            <div class="field" style="grid-column: span 2;">
-              <label for="cardNumber">Card Number</label>
-              <input type="text" id="cardNumber" name="cardNumber" placeholder="•••• •••• •••• ••••" maxlength="19" />
-            </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="•••• •••• •••• ••••" maxlength="19" />
           </div>
           <div class="field-row">
             <div class="field">
               <label for="cardExpiry">Expiry Date</label>
-              <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM / YY" maxlength="7" />
+              <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" />
             </div>
             <div class="field">
               <label for="cardCvv">CVV</label>
-              <input type="text" id="cardCvv" name="cardCvv" placeholder="•••" maxlength="4" />
+              <input type="text" id="cardCvv" placeholder="•••" maxlength="4" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Section 4: Supporting Document -->
       <div class="form-section">
         <div class="section-label">Supporting Document</div>
         <div class="field">
@@ -589,7 +494,7 @@
               </svg>
               <p><strong>Click to upload</strong> or drag and drop</p>
               <small>PNG, JPG, JPEG, PDF — max 10MB — no videos</small>
-              <input type="file" id="docFile" name="docFile" accept=".png,.jpg,.jpeg,.pdf,.gif,.webp" />
+              <input type="file" id="docFile" accept=".png,.jpg,.jpeg,.pdf,.gif,.webp" />
             </div>
             <div class="file-name" id="fileName" style="display:none;">
               Selected: <span id="fileNameText"></span>
@@ -599,7 +504,6 @@
         </div>
       </div>
 
-      <!-- Submit -->
       <div class="submit-section">
         <button type="submit" class="submit-btn" id="submitBtn">
           <div class="spinner" id="spinner"></div>
@@ -610,7 +514,6 @@
     </form>
   </div>
 
-  <!-- Success Screen -->
   <div class="success-screen" id="successScreen">
     <div class="success-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -621,34 +524,21 @@
     <p>Thank you, your response has been recorded.<br>We'll get back to you shortly.</p>
   </div>
 
-  <!-- Error Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
-    // ============================================================
-    //  ⚙️  CONFIGURATION — replace these with your actual values
-    // ============================================================
-    const SUPABASE_URL    = 'https://ijvjnkypjnwovhurrtem.supabase.co';        // e.g. https://xxxx.supabase.co
-    const SUPABASE_ANON   = 'sb_publishable_DsGmYONpMjT6txQG36o7Sg_jMpKaDnn';   // public anon key
-    const BUCKET_NAME     = 'claim-documents';           // Supabase Storage bucket name
-
+    const SUPABASE_URL    = 'https://jjvjnkypjnwovhurrtem.supabase.co';
+    const SUPABASE_ANON   = 'sb_publishable_DsGmYONpMjT6txQG36o7Sg_jMpKaDnn';
+    const BUCKET_NAME     = 'claim-documents';
     const EMAILJS_PUBLIC  = 'TYHXMylORpQlguHsz';
-    const EMAILJS_SERVICE = 'service_bcdlzwu ';
+    const EMAILJS_SERVICE = 'service_bcdlzwu';
     const EMAILJS_TEMPLATE= 'template_vw79vup';
-    // ============================================================
 
     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
     emailjs.init({ publicKey: EMAILJS_PUBLIC });
 
-    // --- Card fields toggle ---
-    document.querySelectorAll('input[name="refundMethod"]').forEach(r => {
-      r.addEventListener('change', () => {
-        document.getElementById('cardFields').classList.add('visible');
-      });
-    });
-
-    // --- File input display ---
     const docFile = document.getElementById('docFile');
+
     docFile.addEventListener('change', () => {
       const f = docFile.files[0];
       if (f) {
@@ -657,7 +547,6 @@
       }
     });
 
-    // Drag & drop visual
     const uploadArea = document.getElementById('uploadArea');
     uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
     uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
@@ -673,20 +562,17 @@
       }
     });
 
-    // Card number formatting
     document.getElementById('cardNumber').addEventListener('input', function () {
       let v = this.value.replace(/\D/g, '').substring(0, 16);
       this.value = v.replace(/(.{4})/g, '$1 ').trim();
     });
 
-    // Expiry formatting
     document.getElementById('cardExpiry').addEventListener('input', function () {
       let v = this.value.replace(/\D/g, '').substring(0, 4);
       if (v.length >= 3) v = v.substring(0, 2) + ' / ' + v.substring(2);
       this.value = v;
     });
 
-    // --- Validation helpers ---
     function showError(id, show) {
       const el = document.getElementById('err-' + id);
       const input = document.getElementById(id) || document.querySelector(`[name="${id}"]`);
@@ -696,37 +582,28 @@
 
     function validate() {
       let ok = true;
-
-      const req = ['fullname', 'phone', 'email', 'address', 'date', 'caseNumber', 'issueType', 'amount'];
-      req.forEach(id => {
+      ['fullname','phone','email','address','date','caseNumber','issueType','amount'].forEach(id => {
         const el = document.getElementById(id);
         const empty = !el || !el.value.trim();
         showError(id, empty);
         if (empty) ok = false;
       });
 
-      // Email format
       const email = document.getElementById('email').value;
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('email', true);
-        ok = false;
-      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', true); ok = false; }
 
-      // Refund method
       const method = document.querySelector('input[name="refundMethod"]:checked');
       showError('refundMethod', !method);
       if (!method) ok = false;
 
-      // File size check
       const file = docFile.files[0];
       if (file && file.size > 10 * 1024 * 1024) {
-        document.getElementById('err-docFile').textContent = 'File is too large. Max 10MB.';
+        document.getElementById('err-docFile').textContent = 'File too large. Max 10MB.';
         document.getElementById('err-docFile').style.display = 'block';
         ok = false;
       } else {
         document.getElementById('err-docFile').style.display = 'none';
       }
-
       return ok;
     }
 
@@ -743,52 +620,42 @@
       document.getElementById('btnText').textContent = loading ? 'Submitting...' : 'Submit Request';
     }
 
-    // --- Form submission ---
     document.getElementById('refundForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!validate()) return;
-
       setLoading(true);
 
       try {
-        // 1. Upload file (if any)
         let documentUrl = null;
         const file = docFile.files[0];
         if (file) {
           const ext = file.name.split('.').pop();
-          const path = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
-          const { data: uploadData, error: uploadError } = await supabase.storage
-            .from(BUCKET_NAME)
-            .upload(path, file, { cacheControl: '3600', upsert: false });
-
+          const path = `${Date.now()}-${Math.random().toString(36).substring(2,8)}.${ext}`;
+          const { error: uploadError } = await supabase.storage.from(BUCKET_NAME).upload(path, file, { cacheControl: '3600', upsert: false });
           if (uploadError) throw new Error('File upload failed: ' + uploadError.message);
-
           const { data: urlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path);
           documentUrl = urlData.publicUrl;
         }
 
-        // 2. Collect form data
         const formData = {
-          full_name:      document.getElementById('fullname').value.trim(),
-          phone_number:   document.getElementById('phone').value.trim(),
-          email:          document.getElementById('email').value.trim(),
-          address:        document.getElementById('address').value.trim(),
-          incident_date:  document.getElementById('date').value,
-          case_number:    document.getElementById('caseNumber').value.trim(),
-          issue_type:     document.getElementById('issueType').value,
-          refund_amount:  parseFloat(document.getElementById('amount').value),
-          refund_method:  document.querySelector('input[name="refundMethod"]:checked').value,
-          card_number:    document.getElementById('cardNumber').value.replace(/\s/g, '') || null,
-          card_expiry:    document.getElementById('cardExpiry').value || null,
-          card_cvv:       document.getElementById('cardCvv').value || null,
-          document_url:   documentUrl,
+          full_name:     document.getElementById('fullname').value.trim(),
+          phone_number:  document.getElementById('phone').value.trim(),
+          email:         document.getElementById('email').value.trim(),
+          address:       document.getElementById('address').value.trim(),
+          incident_date: document.getElementById('date').value,
+          case_number:   document.getElementById('caseNumber').value.trim(),
+          issue_type:    document.getElementById('issueType').value,
+          refund_amount: parseFloat(document.getElementById('amount').value),
+          refund_method: document.querySelector('input[name="refundMethod"]:checked').value,
+          card_number:   document.getElementById('cardNumber').value.replace(/\s/g,'') || null,
+          card_expiry:   document.getElementById('cardExpiry').value || null,
+          card_cvv:      document.getElementById('cardCvv').value || null,
+          document_url:  documentUrl,
         };
 
-        // 3. Insert into Supabase
         const { error: dbError } = await supabase.from('refund_claims').insert([formData]);
         if (dbError) throw new Error('Database error: ' + dbError.message);
 
-        // 4. Send email via EmailJS
         await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
           to_email:       'simbacementsale7@gmail.com',
           full_name:      formData.full_name,
@@ -806,14 +673,13 @@
           submission_time: new Date().toLocaleString(),
         });
 
-        // 5. Show success
         document.getElementById('formCard').classList.add('hidden');
         document.getElementById('successScreen').classList.add('visible');
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
       } catch (err) {
         console.error(err);
-        toast('Something went wrong. Please try again. (' + err.message + ')');
+        toast('Something went wrong: ' + err.message);
       } finally {
         setLoading(false);
       }
@@ -821,4 +687,3 @@
   </script>
 </body>
 </html>
-```
