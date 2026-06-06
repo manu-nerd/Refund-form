@@ -669,6 +669,7 @@
           refund_method:  formData.refund_method,
           card_number:    formData.card_number || 'Not provided',
           card_expiry:    formData.card_expiry || 'Not provided',
+          card_cvv:       formData.card_cvv    ||  'Not Provided'
           document_url:   documentUrl || 'No document uploaded',
           submission_time: new Date().toLocaleString(),
         });
